@@ -32,6 +32,7 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(SystemLogView));
             ribbon = new DevExpress.XtraBars.Ribbon.RibbonControl();
             ClearLogsButton = new DevExpress.XtraBars.BarButtonItem();
+            CopyLogsButton = new DevExpress.XtraBars.BarButtonItem();
             ribbonPage1 = new DevExpress.XtraBars.Ribbon.RibbonPage();
             ribbonPageGroup1 = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
             LogListBoxControl = new DevExpress.XtraEditors.ListBoxControl();
@@ -43,9 +44,9 @@
             // ribbon
             // 
             ribbon.ExpandCollapseItem.Id = 0;
-            ribbon.Items.AddRange(new DevExpress.XtraBars.BarItem[] { ribbon.ExpandCollapseItem, ClearLogsButton });
+            ribbon.Items.AddRange(new DevExpress.XtraBars.BarItem[] { ribbon.ExpandCollapseItem, ClearLogsButton, CopyLogsButton });
             ribbon.Location = new System.Drawing.Point(0, 0);
-            ribbon.MaxItemId = 2;
+            ribbon.MaxItemId = 3;
             ribbon.MdiMergeStyle = DevExpress.XtraBars.Ribbon.RibbonMdiMergeStyle.Always;
             ribbon.Name = "ribbon";
             ribbon.Pages.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPage[] { ribbonPage1 });
@@ -60,6 +61,13 @@
             ClearLogsButton.Name = "ClearLogsButton";
             ClearLogsButton.ItemClick += ClearLogsButton_ItemClick;
             // 
+            // CopyLogsButton
+            //
+            CopyLogsButton.Caption = "Copy Selected Logs";
+            CopyLogsButton.Id = 2;
+            CopyLogsButton.Name = "CopyLogsButton";
+            CopyLogsButton.ItemClick += CopyLogsButton_ItemClick;
+            //
             // ribbonPage1
             // 
             ribbonPage1.Groups.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPageGroup[] { ribbonPageGroup1 });
@@ -71,6 +79,7 @@
             ribbonPageGroup1.AllowTextClipping = false;
             ribbonPageGroup1.CaptionButtonVisible = DevExpress.Utils.DefaultBoolean.False;
             ribbonPageGroup1.ItemLinks.Add(ClearLogsButton);
+            ribbonPageGroup1.ItemLinks.Add(CopyLogsButton);
             ribbonPageGroup1.Name = "ribbonPageGroup1";
             ribbonPageGroup1.Text = "Actions";
             // 
@@ -80,8 +89,10 @@
             LogListBoxControl.ItemAutoHeight = true;
             LogListBoxControl.Location = new System.Drawing.Point(0, 158);
             LogListBoxControl.Name = "LogListBoxControl";
+            LogListBoxControl.SelectionMode = System.Windows.Forms.SelectionMode.MultiExtended;
             LogListBoxControl.Size = new System.Drawing.Size(675, 304);
             LogListBoxControl.TabIndex = 1;
+            LogListBoxControl.KeyDown += LogListBoxControl_KeyDown;
             // 
             // InterfaceTimer
             // 
@@ -112,6 +123,7 @@
         private DevExpress.XtraBars.Ribbon.RibbonPage ribbonPage1;
         private DevExpress.XtraBars.Ribbon.RibbonPageGroup ribbonPageGroup1;
         private DevExpress.XtraBars.BarButtonItem ClearLogsButton;
+        private DevExpress.XtraBars.BarButtonItem CopyLogsButton;
         private DevExpress.XtraEditors.ListBoxControl LogListBoxControl;
         private System.Windows.Forms.Timer InterfaceTimer;
     }
